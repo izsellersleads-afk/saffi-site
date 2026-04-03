@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFFI — We Solved It. Here's the Proof.</title>
+<meta name="description" content="The Problem With AI Today That OpenAI, Google and Meta Could Not Solve With Hundreds of Billions — We Resolved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #111111;
+  --bg-elevated: #161616;
+  --bg-card: #1a1a1a;
+  --border: #2a2a2a;
+  --border-light: #222222;
+  --text: #ffffff;
+  --text-body: #cccccc;
+  --text-dim: #999999;
+  --text-muted: #666666;
+  --accent-blue: #3b82f6;
+  --accent-orange: #e8872a;
+  --accent-orange-hover: #f59a3e;
+  --red: #ef4444;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --sans: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max-w: 860px;
+  --max-w-wide: 1200px;
+  --section-pad: clamp(64px, 10vw, 120px);
+  --side-pad: clamp(24px, 5vw, 64px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text-body); line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: var(--accent-blue); text-decoration: none; transition: color .2s; }
+a:hover { color: #60a5fa; }
+strong { font-weight: 700; color: #fff; }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(17,17,17,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); transition: transform .3s; }
+.nav-inner { max-width: var(--max-w-wide); margin: 0 auto; padding: 0 var(--side-pad); display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-size: 1.1rem; font-weight: 800; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links a { font-size: 0.8rem; color: var(--text-dim); font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta-orange { display: inline-block; padding: 8px 20px; background: var(--accent-orange); border-radius: 6px; font-size: 0.75rem !important; color: #fff !important; font-weight: 600; transition: background .2s; white-space: nowrap; }
+.nav-cta-orange:hover { background: var(--accent-orange-hover); color: #fff !important; }
+.nav-cta-outline { display: inline-block; padding: 8px 20px; border: 1px solid var(--text-dim); border-radius: 6px; font-size: 0.75rem !important; color: #fff !important; font-weight: 500; transition: border-color .2s, background .2s; white-space: nowrap; }
+.nav-cta-outline:hover { border-color: #fff; background: rgba(255,255,255,0.06); color: #fff !important; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 1px; }
+@media (max-width: 1024px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; background: rgba(17,17,17,0.98); padding: 24px var(--side-pad); gap: 16px; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: block; }
+}
+
+/* SECTIONS */
+.section { padding: var(--section-pad) var(--side-pad); max-width: var(--max-w-wide); margin: 0 auto; }
+.section-narrow { max-width: var(--max-w); }
+.section-divider { width: 100%; max-width: var(--max-w-wide); height: 1px; margin: 0 auto; background: var(--border); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; padding-bottom: 60px; }
+.hero-badge { display: flex; align-items: center; gap: 12px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-orange); margin-bottom: 40px; font-weight: 600; }
+.hero-badge::before { content: ''; display: block; width: 48px; height: 2px; background: var(--accent-orange); }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.0; color: #fff; margin-bottom: 16px; letter-spacing: -0.03em; }
+.hero-blue-line { width: 280px; height: 4px; background: var(--accent-blue); margin: 24px 0 28px; border-radius: 2px; }
+.hero-subtitle { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; color: #fff; margin-bottom: 12px; }
+.hero-desc { font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--text-dim); font-style: italic; font-weight: 300; margin-bottom: 36px; max-width: 620px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+.hero-tag { padding: 6px 16px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+.hero-scroll { position: absolute; bottom: 36px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-muted); font-weight: 500; animation: pulse 2.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+/* TYPOGRAPHY */
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.15; color: #fff; margin-bottom: 20px; letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.3; }
+h4 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-orange); margin-bottom: 14px; }
+p { margin-bottom: 16px; }
+.lead { font-size: 1.1rem; color: var(--text-body); line-height: 1.8; }
+.subtitle { font-style: italic; color: var(--text-dim); font-size: 1.1rem; margin-bottom: 40px; font-weight: 300; }
+
+/* BUTTONS */
+.btn { display: inline-block; padding: 14px 36px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; border-radius: 6px; transition: all .25s; cursor: pointer; border: none; font-family: var(--sans); }
+.btn-primary { background: var(--accent-orange); color: #fff; }
+.btn-primary:hover { background: var(--accent-orange-hover); color: #fff; }
+.btn-outline { background: transparent; border: 1px solid var(--text-dim); color: #fff; }
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+.btn-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+
+/* STAT GRID */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 40px 0; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 24px; text-align: center; transition: border-color .2s, transform .2s; }
+.stat-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+.stat-number { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; color: var(--red); line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.02em; }
+.stat-number.green { color: var(--green); }
+.stat-number.blue { color: var(--blue); }
+.stat-number.accent { color: var(--accent-orange); }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+.stat-sub { font-size: 0.72rem; color: var(--text-dim); margin-top: 6px; font-weight: 600; }
+.stat-source { font-size: 0.68rem; color: var(--text-muted); margin-top: 8px; }
+.stat-source a { font-size: 0.68rem; }
+
+/* BENCHMARK */
+.benchmark-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 40px 0; }
+.bench-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; transition: border-color .2s; }
+.bench-card:hover { border-color: var(--accent-blue); }
+.bench-vs { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; }
+.bench-score { font-size: 1.6rem; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+.bench-desc { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 10px; }
+.bench-metric { font-size: 0.78rem; color: var(--accent-blue); font-weight: 600; }
+.bench-link { display: block; margin-top: 12px; font-size: 0.72rem; }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 40px 0; }
+.content-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 32px 28px; transition: border-color .2s, transform .2s; }
+.content-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+.product-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 36px 28px; transition: border-color .2s; }
+.product-card:hover { border-color: var(--accent-blue); }
+.product-price { font-family: var(--mono); font-size: 0.88rem; color: var(--accent-orange); margin-bottom: 16px; font-weight: 500; }
+
+/* CONVERSATION */
+.conversation { max-width: 560px; margin: 40px 0; display: flex; flex-direction: column; gap: 14px; }
+.msg { padding: 16px 22px; border-radius: 14px; font-size: 0.92rem; line-height: 1.6; max-width: 88%; }
+.msg-user { background: var(--bg-card); border: 1px solid var(--border); align-self: flex-end; color: #fff; }
+.msg-bot { background: var(--bg-elevated); border: 1px solid var(--border-light); align-self: flex-start; color: var(--text-dim); font-style: italic; }
+.msg-frustration { align-self: flex-end; color: var(--red); font-weight: 700; font-style: italic; font-size: 1rem; }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 32px 0; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 540px; }
+th { text-align: left; padding: 14px 18px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-blue); border-bottom: 2px solid var(--accent-blue); font-weight: 700; white-space: nowrap; background: var(--bg-card); }
+td { padding: 14px 18px; border-bottom: 1px solid var(--border-light); color: var(--text-dim); vertical-align: top; }
+tr:hover td { background: rgba(59,130,246,0.03); }
+
+/* COMPARE */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0; }
+.compare-col { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+.compare-col.highlight { border-color: var(--accent-blue); background: rgba(59,130,246,0.04); }
+.compare-col h4 { text-align: center; }
+@media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+
+/* COST */
+.cost-tier { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-light); }
+.cost-tier:last-child { border-bottom: none; }
+.cost-label { font-size: 0.84rem; font-weight: 700; color: #fff; }
+.cost-amount { font-family: var(--mono); font-weight: 600; color: var(--accent-orange); font-size: 0.92rem; }
+.cost-desc { font-size: 0.76rem; color: var(--text-muted); }
+
+/* HEADLINES */
+.headline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 40px 0; }
+.headline-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: border-color .2s; }
+.headline-card:hover { border-color: var(--accent-blue); }
+.headline-source { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+.headline-title { font-size: 1rem; color: #fff; line-height: 1.45; margin-bottom: 10px; font-weight: 500; }
+.headline-links a { font-size: 0.72rem; margin-right: 14px; }
+
+/* COG GRID */
+.cog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 32px 0; }
+.cog-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: border-color .2s; }
+.cog-card:hover { border-color: var(--accent-blue); }
+.cog-abbr { font-family: var(--mono); font-size: 0.7rem; color: var(--accent-blue); letter-spacing: 0.1em; margin-bottom: 4px; }
+.cog-name { font-weight: 700; font-size: 0.88rem; color: #fff; margin-bottom: 8px; }
+.cog-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+
+/* MOATS */
+.moat-list { list-style: none; margin: 32px 0; }
+.moat-list li { padding: 16px 0 16px 28px; border-bottom: 1px solid var(--border-light); color: var(--text-body); position: relative; font-size: 0.92rem; }
+.moat-list li::before { content: '◈'; position: absolute; left: 0; color: var(--accent-blue); font-size: 0.8rem; }
+
+/* PILLARS */
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 40px 0; text-align: center; }
+.pillar { padding: 36px 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+.pillar-icon { font-size: 1.4rem; color: var(--accent-blue); margin-bottom: 16px; }
+.pillar p { font-size: 0.85rem; color: var(--text-dim); }
+
+/* TOC */
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 40px 0; }
+.toc-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; transition: border-color .2s; text-decoration: none; }
+.toc-item:hover { border-color: var(--accent-blue); }
+.toc-num { font-family: var(--mono); font-size: 0.78rem; color: var(--accent-blue); font-weight: 500; min-width: 24px; }
+.toc-label { font-weight: 700; font-size: 0.88rem; color: #fff; }
+.toc-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+/* INVEST */
+.invest-box { background: var(--bg-card); border: 2px solid var(--accent-orange); border-radius: 14px; padding: 56px 40px; text-align: center; margin: 48px 0; }
+.form-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 40px; text-align: center; margin: 32px 0; }
+
+/* ENV */
+.env-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+@media (max-width: 640px) { .env-compare { grid-template-columns: 1fr; } }
+.env-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+.env-card.bad { border-color: var(--red); }
+.env-card.good { border-color: var(--green); }
+
+/* FOOTER */
+.footer { text-align: center; padding: 48px var(--side-pad); border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--text-muted); }
+.footer a { color: var(--accent-blue); }
+
+/* UTIL */
+.mt-2 { margin-top: 16px; }
+.mt-4 { margin-top: 32px; }
+.mt-6 { margin-top: 48px; }
+.mb-0 { margin-bottom: 0; }
+.small { font-size: 0.78rem; }
+.muted { color: var(--text-muted); }
+.accent-text { color: var(--accent-orange); }
+.mono { font-family: var(--mono); }
+
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 20px 14px; }
+  .stat-number { font-size: 1.8rem; }
+  .benchmark-grid, .card-grid, .headline-grid, .pillar-grid, .toc-grid, .cog-grid { grid-template-columns: 1fr; }
+  .btn-group { flex-direction: column; align-items: stretch; text-align: center; }
+  .hero-blue-line { width: 180px; }
+  .invest-box { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SAFFI</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#s-breakthrough">Breakthrough</a>
+      <a href="#s-investor-summary">Investor Summary</a>
+      <a href="#s-full-case">Full Case</a>
+      <a href="#s-solution">Solution</a>
+      <a href="#s-proof">Proof</a>
+      <a href="#s-products">Products</a>
+      <a href="#s-pricing">Pricing</a>
+      <a href="#s-team">Team</a>
+      <a href="#s-summary">Conclusion</a>
+      <a href="#s-references">References</a>
+      <a href="#f-waitlist" class="nav-cta-orange">Join the Waitlist</a>
+      <a href="#f-invest" class="nav-cta-outline">Invest in the Future of AI</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero section" id="top">
+  <div class="hero-badge">By Mentality Inc. · AI Agents 2026</div>
+  <h1>SAFFI</h1>
+  <div class="hero-blue-line"></div>
+  <div class="hero-subtitle">Autonomous Digital Humans. Not Chatbots.</div>
+  <div class="hero-desc">AI that understands the situation, the human — and executes.</div>
+  <div class="hero-tags">
+    <span class="hero-tag">By Mentality Inc.</span>
+    <span class="hero-tag">Confidential · 2026</span>
+    <span class="hero-tag">Seed Round · $3.8M</span>
+    <span class="hero-tag">Full Document</span>
+  </div>
+  <span class="hero-scroll">Scroll to explore</span>
+</header>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-breakthrough">
+  <h4>The Trillion Dollar Breakthrough</h4>
+  <h2>The Problem With AI Today That OpenAI, Google and Meta Could Not Solve With Hundreds of Billions — We Resolved.</h2>
+  <p class="subtitle">Meet the Future of AI. What the World Has Been Waiting For.</p>
+  <p class="lead">Beyond LLMs. Autonomous AI That Understands the World and the Human Mind — with True Reasoning and Psychological Intelligence.</p>
+  <div class="conversation mt-4">
+    <div class="msg msg-user">Can you help me resolve this? I need a real answer.</div>
+    <div class="msg msg-bot">Based on the information provided, I would suggest considering several options that may or may not apply depending on the specific circumstances of your situation, which could include—</div>
+    <div class="msg msg-frustration">"Please. Just connect me to a human."</div>
+  </div>
+  <p>That moment reveals the truth. The AI was never understanding the conversation. It was predicting the next word — autocomplete presented as intelligence. That is not reasoning. That is not human understanding.</p>
+  <p>Hundreds of billions have been spent trying to fix this deeper intelligence problem. The opportunity for whoever truly solves it is in the trillions.</p>
+  <p><strong>We are the first to do so.</strong></p>
+  <div class="content-card mt-4" style="border-left: 3px solid var(--accent-blue)">
+    <h4>The Problem</h4>
+    <p class="mb-0">The core problem is clear: today's AI systems were not designed to reason about the world or understand the humans they interact with. Large Language Models generate convincing language, but they lack the architecture required for reliable decision-making, situational awareness, and genuine human understanding.</p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in">
+  <h3>The World Is Catching Up To What We Already Built</h3>
+  <p>In March 2026, LeCun raised $1.03 billion to begin building what we already finished. That same month, Musk admitted xAI wasn't built right and is being rebuilt from scratch. Altman conceded he still needs to find a completely new architecture. And Zuckerberg had already delayed his flagship model — unable to meet its own performance claims.</p>
+  <p><strong>We already have it.</strong></p>
+  <p class="lead"><strong>SAFFI is the intelligence layer of the next economic infrastructure.</strong><br>The foundation of the next trillion-dollar economic shift.</p>
+  <div class="mt-2" style="font-size:0.84rem; line-height:2.2">
+    <a href="https://letsdatascience.com/blog/yann-lecun-told-meta-he-could-do-it-faster-alone-then-he-raised-1-billion" target="_blank">LeCun raises $1.03B — Let's Data Science →</a><br>
+    <a href="https://garymarcus.substack.com/p/breaking-sam-altman-concedes-that" target="_blank">Altman concedes — Gary Marcus →</a><br>
+    <a href="https://daringfireball.net/linked/2025/04/16/meta-delays-llama-4" target="_blank">Zuckerberg delays — Daring Fireball →</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in">
+  <h4>Setting the Stage</h4>
+  <h3>The Vision of a Digital Human Workforce</h3>
+  <p>For decades, the world has been waiting for the moment when a true digital human workforce becomes possible — not fragile chatbots that break, stall, and hallucinate, but AI capable of performing the work of entire teams while truly understanding the task and the human behind it.</p>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-number">61.8%</div><div class="stat-label">hallucination rate</div><div class="stat-sub">GPT-4o</div><div class="stat-source"><a href="https://openai.com/index/introducing-simpleqa/" target="_blank">SimpleQA — OpenAI</a></div></div>
+    <div class="stat-card"><div class="stat-number">44%</div><div class="stat-label">hallucination rate</div><div class="stat-sub">o1 reasoning</div><div class="stat-source"><a href="https://www.helicone.ai/blog/gpt-4.5-benchmarks" target="_blank">Helicone.ai</a></div></div>
+    <div class="stat-card"><div class="stat-number">37%</div><div class="stat-label">hallucination rate</div><div class="stat-sub">GPT-4.5</div><div class="stat-source"><a href="https://www.helicone.ai/blog/gpt-4.5-benchmarks" target="_blank">Helicone.ai</a></div></div>
+    <div class="stat-card"><div class="stat-number">48%+</div><div class="stat-label">hallucination rate</div><div class="stat-sub">o4-mini</div><div class="stat-source"><a href="https://suprmind.ai/hub/ai-hallucination-rates-and-benchmarks/" target="_blank">Suprmind</a></div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-solution">
+  <h4>Our Solution</h4>
+  <h2>Beyond Large Language Models — A New Architecture for Reasoning and Human-Aware AI</h2>
+  <p class="lead">We represent a new breed of AI — not an extension of Large Language Models, but a new class of architecture designed for true autonomy, world modeling, and deep insight into human cognition and psychology.</p>
+  <div class="compare-grid mt-4">
+    <div class="compare-col">
+      <h4>Ingredient 1 — World Intelligence</h4>
+      <h3>Active Inference</h3>
+      <p>Grounded in the work of Karl Friston and developed into real-world AI by Co-Founder Dan Mapes and VERSES. Instead of predicting the next word, it constructs an internal representation of the world, evaluates consequences, and continuously updates its beliefs.</p>
+      <p><strong>This is not a smarter chatbot. It is a reasoning machine.</strong></p>
+    </div>
+    <div class="compare-col highlight">
+      <h4>Ingredient 2 — Human Intelligence · Patent Pending</h4>
+      <h3>Cognitive Engine (NRS / MSM)</h3>
+      <p>For the first time in AI history, a machine can genuinely understand a human being — how they think, what they believe, what drives them, and what they mean even when they don't say it.</p>
+      <p><strong>This is not a feature. It is a new category of intelligence.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <h4>Core Cognitive Systems</h4>
+  <div class="cog-grid">
+    <div class="cog-card"><div class="cog-abbr">NRS</div><div class="cog-name">Neural Remodeling System</div><div class="cog-desc">Maps, tracks, and modifies the structure of the mind in real time.</div></div>
+    <div class="cog-card"><div class="cog-abbr">MNR</div><div class="cog-name">Map of Neural Reconnections</div><div class="cog-desc">Tracks how experiences, environment, and influences shape thinking.</div></div>
+    <div class="cog-card"><div class="cog-abbr">NEM</div><div class="cog-name">Neural Enhancement Model</div><div class="cog-desc">Optimized thought and emotional patterns for cognitive upgrading.</div></div>
+    <div class="cog-card"><div class="cog-abbr">PBNP</div><div class="cog-name">Predictive Belief Neuroplastic Protocol</div><div class="cog-desc">Models belief systems and how they shape perception and identity.</div></div>
+    <div class="cog-card"><div class="cog-abbr">SBT</div><div class="cog-name">Social Balancing Technique</div><div class="cog-desc">Maps group psychology and social dynamics across teams.</div></div>
+    <div class="cog-card"><div class="cog-abbr">APHI</div><div class="cog-name">AI-Prompted Human Interaction</div><div class="cog-desc">Extracts deep psychological data through intelligent interaction.</div></div>
+    <div class="cog-card"><div class="cog-abbr">DLP</div><div class="cog-name">Dynamic Language Processing</div><div class="cog-desc">Adapts communication to tone, identity, culture, and psychology.</div></div>
+    <div class="cog-card"><div class="cog-abbr">CAS</div><div class="cog-name">Conductual Arts System</div><div class="cog-desc">Installs learning and behavioral change through sensory engagement.</div></div>
+    <div class="cog-card"><div class="cog-abbr">LLS</div><div class="cog-name">Life Lessons System</div><div class="cog-desc">Integrates psychological and real-world decision training.</div></div>
+    <div class="cog-card"><div class="cog-abbr">MSM</div><div class="cog-name">Mind Simulation Mechanics</div><div class="cog-desc">Unifies all subsystems into a single evolving model of the individual.</div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in">
+  <h4>The World Is Waking Up</h4>
+  <h3>These Are the Headlines</h3>
+  <div class="headline-grid">
+    <div class="headline-card"><div class="headline-source">Let's Data Science</div><div class="headline-title">LeCun's departure from Meta was the conclusion of a long disagreement about the future of AI.</div><div class="headline-links"><a href="https://letsdatascience.com/blog/yann-lecun-told-meta-he-could-do-it-faster-alone-then-he-raised-1-billion" target="_blank">Read →</a></div></div>
+    <div class="headline-card"><div class="headline-source">Fortune · Data Centre Magazine</div><div class="headline-title">IBM CEO warns there's 'no way' hyperscalers will turn a profit at the rate of their data center spending.</div><div class="headline-links"><a href="https://fortune.com/2025/12/03/ibm-ceo-no-way-hyperscalers-google-amazon-turn-profit-data-center-spending/" target="_blank">Fortune →</a></div></div>
+    <div class="headline-card"><div class="headline-source">Medium</div><div class="headline-title">Experts Have World Models. LLMs Have Word Models. From next token prediction to next state prediction.</div><div class="headline-links"><a href="https://medium.com/state-of-the-art-technology/world-models-vs-word-models-why-lecun-believes-llms-will-be-obsolete-23795e729cfa" target="_blank">Medium →</a></div></div>
+    <div class="headline-card"><div class="headline-source">MIT Technology Review</div><div class="headline-title">Why Yann LeCun left Meta, and what it means for AI's next frontier.</div><div class="headline-links"><a href="https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/" target="_blank">MIT Tech Review →</a></div></div>
+    <div class="headline-card"><div class="headline-source">CNBC · TechCrunch</div><div class="headline-title">Meta chief AI scientist Yann LeCun is leaving to create his own startup.</div><div class="headline-links"><a href="https://www.cnbc.com/2025/11/19/meta-chief-ai-scientist-yann-lecun-is-leaving-the-company-.html" target="_blank">CNBC →</a> <a href="https://techcrunch.com/2025/11/11/metas-chief-ai-scientist-yann-lecun-reportedly-plans-to-leave-to-build-his-own-startup/" target="_blank">TechCrunch →</a></div></div>
+    <div class="headline-card"><div class="headline-source">CNET — AI Atlas</div><div class="headline-title">How Smart Do We Want AI to Be? World Models May Understand Things Better Than We Do.</div><div class="headline-links"><a href="https://www.cnet.com/tech/services-and-software/ai/how-smart-do-we-want-ai-to-be-world-models-may-understand-things-better-than-we-do/" target="_blank">CNET →</a></div></div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="pillar-grid">
+    <div class="pillar"><div class="pillar-icon">◈</div><h4>True Reasoning</h4><p>Builds models of the world. Evaluates outcomes. Not pattern prediction — real reasoning.</p></div>
+    <div class="pillar"><div class="pillar-icon">◈</div><h4>Psychological Intelligence</h4><p>Understands motivations, beliefs, emotions, and decision logic in real time.</p></div>
+    <div class="pillar"><div class="pillar-icon">◈</div><h4>True Autonomy</h4><p>Decides, acts, and adapts independently. A cognitive workforce that reasons and executes.</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in">
+  <h4>What This Document Covers</h4>
+  <div class="toc-grid">
+    <a href="#s-investor-summary" class="toc-item"><span class="toc-num">00</span><div><div class="toc-label">Investor Summary</div><div class="toc-desc">The complete picture at a glance</div></div></a>
+    <a href="#s-full-case" class="toc-item"><span class="toc-num">01</span><div><div class="toc-label">The Full Case</div><div class="toc-desc">Antecedents, context, and the deep dive</div></div></a>
+    <a href="#s-solution" class="toc-item"><span class="toc-num">02</span><div><div class="toc-label">Our Solution</div><div class="toc-desc">Two ingredients no other system combines</div></div></a>
+    <a href="#s-proof" class="toc-item"><span class="toc-num">03</span><div><div class="toc-label">The Proof</div><div class="toc-desc">Validated benchmarks vs the world's best</div></div></a>
+    <a href="#s-products" class="toc-item"><span class="toc-num">04</span><div><div class="toc-label">Products</div><div class="toc-desc">Three markets, one intelligence engine</div></div></a>
+    <a href="#s-pricing" class="toc-item"><span class="toc-num">05</span><div><div class="toc-label">Pricing</div><div class="toc-desc">Consumer, professional, and enterprise</div></div></a>
+    <a href="#s-team" class="toc-item"><span class="toc-num">06</span><div><div class="toc-label">Team</div><div class="toc-desc">The people behind the breakthrough</div></div></a>
+    <a href="#s-summary" class="toc-item"><span class="toc-num">07</span><div><div class="toc-label">Conclusion</div><div class="toc-desc">What this means for the world</div></div></a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-investor-summary">
+  <h4>Investor Summary · Seed Round 2026</h4>
+  <h2>ChatGPT, Gemini, Claude — all built on the same broken foundation.</h2>
+  <p class="subtitle">Autocomplete, not intelligence. SAFFI is built differently.</p>
+  <p>Every AI product today is built on the same broken foundation: predict the next word. SAFFI combines world-model reasoning with a deep model of the human, creating the first AI that actually thinks and genuinely understands you.</p>
+  <h3 class="mt-6">AI Hallucination Rates — 2026</h3>
+  <p class="small muted">Raw numbers from Vectara, AA-Omniscience, FACTS, OpenAI system cards, and 50+ sources. Last updated: March 2026.</p>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-number accent">$67.4B</div><div class="stat-label">Global business losses from AI hallucinations in 2024</div></div>
+    <div class="stat-card"><div class="stat-number green">0.7%</div><div class="stat-label">Best-case hallucination rate (Gemini 2.0 Flash)</div></div>
+    <div class="stat-card"><div class="stat-number">88%</div><div class="stat-label">Hallucination rate when Gemini 3 Pro doesn't know the answer</div></div>
+    <div class="stat-card"><div class="stat-number blue">4 / 40</div><div class="stat-label">Models better than a coin flip on hard questions</div></div>
+  </div>
+  <h3 class="mt-6">Architecture at a Glance</h3>
+  <div class="compare-grid">
+    <div class="compare-col"><h4>LLMs</h4><p class="mb-0">Predict the next word. No model of the world. No persistent memory. No understanding of people.</p></div>
+    <div class="compare-col highlight"><h4>SAFFI</h4><p class="mb-0">Builds a model of the world. Builds a model of you. Reasons through both. Learns continuously.</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in" id="s-products">
+  <h4>The Products</h4>
+  <h2>One Engine, Three Massive Markets</h2>
+  <div class="card-grid mt-4">
+    <div class="product-card"><h4>Product 1</h4><h3>Empathic Friend</h3><p class="product-price">Free → $9.99/mo</p><p>AI companionship that actually knows you. 54% of U.S. adults feel isolated. Existing AI companions forget you the moment the session ends.</p><p><strong>The longer you use it, the better it gets.</strong></p></div>
+    <div class="product-card"><h4>Product 2</h4><h3>Executive Buddy</h3><p class="product-price">Free → $19.99/mo</p><p>A cognitive co-pilot that knows your work. SAFFI acts like a chief of staff who truly knows you — not a search bar.</p><p><strong>You think out loud — and it executes with precision.</strong></p></div>
+    <div class="product-card"><h4>Product 3</h4><h3>Enterprise Cognitive Workforce</h3><p class="product-price">$499–$1M+/yr</p><p>A cognitive workforce that scales from startup to enterprise. Agents that reason, understand people, and get better every single day.</p><p><strong>This is not automation. This is a cognitive workforce.</strong></p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in" id="s-proof">
+  <h4>Proof of Technology</h4>
+  <h2>Validated in Head-to-Head Benchmarks Against the World's Best.</h2>
+  <p class="subtitle">Active Inference beat OpenAI, DeepSeek, Meta &amp; Google — in published benchmarks.</p>
+  <div class="benchmark-grid">
+    <div class="bench-card"><div class="bench-vs">vs OpenAI o1</div><div class="bench-score">100% vs 71%</div><div class="bench-desc">Mastermind reasoning challenge — Active Inference solved every problem</div><div class="bench-metric">~140× faster · ~5,000× cheaper</div><a class="bench-link" href="https://www.verses.ai/news/verses-genius-outperforms-openai-model-in-code-breaking-challenge-mastermind" target="_blank">verses.ai ↗</a></div>
+    <div class="bench-card"><div class="bench-vs">vs DeepSeek R1</div><div class="bench-score">100% vs 45%</div><div class="bench-desc">Mastermind reasoning challenge — DeepSeek failed 55%</div><div class="bench-metric">~245× faster · ~779× cheaper</div><a class="bench-link" href="https://www.verses.ai/news/verses-genius-outperforms-deepseek-r1-model-in-code-breaking-mastermind-challenge" target="_blank">verses.ai ↗</a></div>
+    <div class="bench-card"><div class="bench-vs">vs Google DreamerV3</div><div class="bench-score">~60% higher</div><div class="bench-desc">Gameworld-10k Atari — 37× faster learning</div><div class="bench-metric">37× faster · 39× less compute</div><a class="bench-link" href="https://www.verses.ai/news/verses-digital-brain-beats-googles-top-ai-at-gameworld-10k-atari-challenge" target="_blank">verses.ai ↗</a></div>
+    <div class="bench-card"><div class="bench-vs">vs State of the Art RL</div><div class="bench-score">Exceeds SOTA</div><div class="bench-desc">Atari-10k — matches or beats all leading systems</div><div class="bench-metric">~90% less training data</div><a class="bench-link" href="https://www.verses.ai/news/verses-genius-agent-outperforms-leading-ai-algorithms-at-major-industry-benchmark" target="_blank">verses.ai ↗</a></div>
+    <div class="bench-card"><div class="bench-vs">vs Meta Deep Learning</div><div class="bench-score">66.5% vs 54.7%</div><div class="bench-desc">Meta Habitat robotics — Meta: 1.3B hours pre-training. Active Inference: zero.</div><div class="bench-metric">0 pre-training hours vs 1.3B</div><a class="bench-link" href="https://www.verses.ai/news/verses-unveils-robotics-architecture-that-works-without-pre-training" target="_blank">verses.ai ↗</a></div>
+  </div>
+  <h3 class="mt-6">Cognitive Engine — Empirical Foundation</h3>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-number accent">25+</div><div class="stat-label">Years R&amp;D</div></div>
+    <div class="stat-card"><div class="stat-number accent">≈66K</div><div class="stat-label">Clinical Hours</div></div>
+    <div class="stat-card"><div class="stat-number green">99.9%</div><div class="stat-label">Success Rate</div></div>
+    <div class="stat-card"><div class="stat-number green">0</div><div class="stat-label">Suicides</div><div class="stat-sub">Across all cases</div></div>
+  </div>
+</section>
+
+<section class="section section-narrow fade-in">
+  <h3>Why SAFFI Wins — 8 Moats</h3>
+  <ul class="moat-list">
+    <li><strong>Doesn't hallucinate</strong> — reasons about the world instead of predicting words</li>
+    <li><strong>Remembers and grows</strong> — builds a persistent cognitive model of every user</li>
+    <li><strong>Understands intent</strong> — reads hesitation, emotion, and what's left unsaid</li>
+    <li><strong>Privacy-first</strong> — your cognitive profile stays yours</li>
+    <li><strong>25-year research moat</strong> — patent-pending Cognitive Engine</li>
+    <li><strong>3–5 year head start</strong> — industry leaders are still searching for what we've built</li>
+    <li><strong>Minimal environmental footprint</strong> — dramatically lower energy cost</li>
+    <li><strong>Fully auditable</strong> — every decision can be traced and explained</li>
+  </ul>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in" id="s-pricing">
+  <h4>Full Product Suite</h4>
+  <h2>One Engine, Three Massive Markets</h2>
+  <div class="card-grid mt-4">
+    <div class="content-card"><h4>Empathic Friend</h4><p class="small muted mb-0">Consumers · companionship</p><p class="mono accent-text mt-2">Free → $9.99/mo</p></div>
+    <div class="content-card"><h4>Executive Buddy</h4><p class="small muted mb-0">Professionals · productivity</p><p class="mono accent-text mt-2">Free → $19.99/mo</p></div>
+    <div class="content-card"><h4>SAFFI 360</h4><p class="small muted mb-0">Creators · full execution</p><p class="mono accent-text mt-2">$99–$150/mo</p></div>
+    <div class="content-card"><h4>Startup Workforce</h4><p class="small muted mb-0">Early startups</p><p class="mono accent-text mt-2">$499–$1,999/mo</p></div>
+    <div class="content-card"><h4>Growth Deployment</h4><p class="small muted mb-0">Scaling companies</p><p class="mono accent-text mt-2">$5K–$20K/mo</p></div>
+    <div class="content-card"><h4>Enterprise Workforce</h4><p class="small muted mb-0">Large enterprises</p><p class="mono accent-text mt-2">$150K–$1M+/yr</p></div>
+  </div>
+  <h3 class="mt-6">The Cost Opportunity</h3>
+  <p class="subtitle">Replace a $2.5M/yr team with $6K–$24K/yr</p>
+  <div class="compare-grid">
+    <div class="compare-col"><h4 style="color:var(--red)">Traditional Human Workforce</h4><div class="cost-tier"><div><div class="cost-label">Startup</div><div class="cost-desc">Small cross-functional team</div></div><div class="cost-amount" style="color:var(--red)">$2.5M+</div></div><div class="cost-tier"><div><div class="cost-label">Growth</div><div class="cost-desc">Large operational teams</div></div><div class="cost-amount" style="color:var(--red)">$1M–$3M+</div></div><div class="cost-tier"><div><div class="cost-label">Enterprise</div><div class="cost-desc">Large departments</div></div><div class="cost-amount" style="color:var(--red)">$10M–$30M+</div></div></div>
+    <div class="compare-col highlight"><h4>SAFFI Cognitive Workforce</h4><div class="cost-tier"><div><div class="cost-label">Startup</div><div class="cost-desc">Cognitive agents</div></div><div class="cost-amount">$6K–$24K</div></div><div class="cost-tier"><div><div class="cost-label">Growth</div><div class="cost-desc">Multi-agent deployments</div></div><div class="cost-amount">$120K–$240K</div></div><div class="cost-tier"><div><div class="cost-label">Enterprise</div><div class="cost-desc">Company-wide AI workforce</div></div><div class="cost-amount">$500K–$3M</div></div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in" id="s-compare">
+  <h4>Architecture Comparison</h4>
+  <h3>LLMs vs SAFFI</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Capability</th><th>LLMs</th><th>SAFFI</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Core Function</strong></td><td>Predict the next word</td><td>Models the world, reasons about outcomes</td></tr>
+        <tr><td><strong>Reality</strong></td><td>No internal model</td><td>Builds world models through interaction</td></tr>
+        <tr><td><strong>Human Understanding</strong></td><td>Linguistic patterns</td><td>Models motivations, beliefs, emotions</td></tr>
+        <tr><td><strong>Memory</strong></td><td>Limited session memory</td><td>Evolving models that improve continuously</td></tr>
+        <tr><td><strong>Reliability</strong></td><td>Prone to hallucinations</td><td>Evaluates uncertainty, corrects errors</td></tr>
+        <tr><td><strong>Autonomy</strong></td><td>Not designed for it</td><td>Agents that reason and act autonomously</td></tr>
+        <tr><td><strong>Efficiency</strong></td><td>Massive datasets required</td><td>Dramatically lower data requirements</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in">
+  <h4>Environmental Cost of AI</h4>
+  <h3>The Hidden Price Tag of Every Prompt</h3>
+  <div class="stat-grid mt-4">
+    <div class="stat-card"><div class="stat-number">2.5B</div><div class="stat-label">ChatGPT prompts/day</div></div>
+    <div class="stat-card"><div class="stat-number">3.65 TWh</div><div class="stat-label">Annual electricity</div></div>
+    <div class="stat-card"><div class="stat-number">1.46M</div><div class="stat-label">Metric tons CO₂/yr</div></div>
+    <div class="stat-card"><div class="stat-number">1,287 MWh</div><div class="stat-label">GPT-3 training (one run)</div></div>
+  </div>
+  <div class="env-compare mt-4">
+    <div class="env-card bad"><h4 style="color:var(--red);text-align:center">Standard LLMs</h4><p class="small mb-0">High carbon per task. City-scale infrastructure. Requires GPU cloud.</p></div>
+    <div class="env-card good"><h4 style="color:var(--green);text-align:center">Active Inference</h4><p class="small mb-0">Low carbon per task. Edge-deployable. Runs on laptop-class hardware.</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in">
+  <h4>Market Opportunity</h4>
+  <h3>Hundreds of Billions — and Growing</h3>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-number accent">$140B+</div><div class="stat-label">AI Companions by 2030</div></div>
+    <div class="stat-card"><div class="stat-number accent">$41B+</div><div class="stat-label">Productivity AI by 2030</div></div>
+    <div class="stat-card"><div class="stat-number accent">$100B+</div><div class="stat-label">Enterprise AI Agents</div><div class="stat-sub">~45% CAGR</div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in">
+  <h3>Use of Funds — 18 Months to Series A</h3>
+  <ul class="moat-list">
+    <li><strong>Product launch</strong> — Ship Empathic Friend beta; complete Executive Buddy v1</li>
+    <li><strong>Engineering team</strong> — Hire 3 engineers to accelerate the cognitive engine</li>
+    <li><strong>Enterprise pilots</strong> — Close first 3 paying B2B contracts</li>
+    <li><strong>Series A metrics</strong> — User growth, retention, and first enterprise revenue</li>
+  </ul>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-team">
+  <h4>The Team</h4>
+  <h2>Deep Human Cognition + Next-Gen AI + Global Execution</h2>
+  <p>The SAFFI team combines 25+ years of pioneering research in human cognition with world-class AI architecture built on Active Inference. Led by Founder Carolina Sevilla and Co-Founder Dan Mapes.</p>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-full-case">
+  <h4>The Full Case</h4>
+  <h2>The Complete Picture. In Full.</h2>
+  <p class="subtitle">Everything that follows is the full, detailed case — from the context that frames the problem, through the solution, the proof, the products, and the team behind it all.</p>
+  <h3 class="mt-6">01 — The Problem</h3>
+  <p>The AI industry has a fundamental problem. And hundreds of billions have not fixed it. The companies leading today's AI industry are all constrained by the same underlying problem: <strong>Large Language Model architectures</strong> were never designed to reason about the world, make decisions, or act autonomously.</p>
+  <h3 class="mt-6">02 — Our Solution</h3>
+  <p><strong>Active Inference</strong> is the architecture the human brain uses to navigate reality. The <strong>Cognitive Engine (NRS / MSM)</strong> maps the living architecture of the mind in real time.</p>
+  <h3 class="mt-6">03 — Proof of Capability</h3>
+  <p>25+ years of continuous research, ≈66,000 hours of direct interaction, over 99% positive resolution, and 0 suicides across all treated cases.</p>
+  <h3 class="mt-6">04 — Products &amp; Sales</h3>
+  <p>SAFFI launches as a companion app designed for rapid global adoption, scaling from <strong>Empathic Friend</strong> to <strong>Executive Buddy</strong> to <strong>SAFFI 360</strong> and enterprise deployments.</p>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section section-narrow fade-in" id="s-summary">
+  <h4>Conclusion</h4>
+  <h2>The AI Industry Has Hit a Ceiling. We Are Already in the Next Era.</h2>
+  <p class="lead">The world's most prominent AI researchers now publicly admit what we already knew. They are still searching for what comes next. <strong>We have already built it.</strong></p>
+  <p>Other top AI leaders pivoting to world-model AI will take <strong>3 to 5 years</strong> to build what we already have.</p>
+  <p><strong>The foundation of the next trillion-dollar shift in human history.</strong></p>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section fade-in" id="f-invest">
+  <div class="invest-box">
+    <h4>Investment Terms</h4>
+    <h2>$3.8M Seed Round</h2>
+    <p style="font-family:var(--mono);font-size:0.92rem;color:var(--text-dim);margin-bottom:8px">$550K at $10M cap · $3.25M at $20M cap</p>
+    <p class="small muted">YC Post-Money SAFE structure</p>
+    <a href="mailto:invest@mentality.io" class="btn btn-primary mt-4">Request Investment Information</a>
+    <p class="small muted mt-2">All conversations confidential</p>
+  </div>
+</section>
+
+<section class="section fade-in" id="f-waitlist">
+  <div class="form-section">
+    <h3>Join the Waitlist</h3>
+    <p class="muted">Be the first to experience SAFFI when we launch.</p>
+    <a href="mailto:waitlist@mentality.io" class="btn btn-outline mt-2">Join the Waitlist</a>
+  </div>
+</section>
+
+<section class="section section-narrow fade-in" id="s-references">
+  <h4>Key References</h4>
+  <p class="small" style="line-height:2.2">
+    <a href="https://openai.com/index/introducing-simpleqa/" target="_blank">OpenAI SimpleQA</a> · <a href="https://www.helicone.ai/blog/gpt-4.5-benchmarks" target="_blank">Helicone.ai</a> · <a href="https://suprmind.ai/hub/ai-hallucination-rates-and-benchmarks/" target="_blank">Suprmind</a> · <a href="https://www.verses.ai/news/verses-genius-outperforms-openai-model-in-code-breaking-challenge-mastermind" target="_blank">VERSES vs OpenAI</a> · <a href="https://www.verses.ai/news/verses-genius-outperforms-deepseek-r1-model-in-code-breaking-mastermind-challenge" target="_blank">VERSES vs DeepSeek</a> · <a href="https://www.verses.ai/news/verses-digital-brain-beats-googles-top-ai-at-gameworld-10k-atari-challenge" target="_blank">VERSES vs Google</a> · <a href="https://www.verses.ai/news/verses-unveils-robotics-architecture-that-works-without-pre-training" target="_blank">VERSES vs Meta</a> · <a href="https://letsdatascience.com/blog/yann-lecun-told-meta-he-could-do-it-faster-alone-then-he-raised-1-billion" target="_blank">LeCun $1.03B</a> · <a href="https://garymarcus.substack.com/p/breaking-sam-altman-concedes-that" target="_blank">Altman concedes</a> · <a href="https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/" target="_blank">MIT Tech Review</a>
+  </p>
+</section>
+
+<footer class="footer">
+  <p>Contact: <a href="https://www.mentality.io" target="_blank">www.mentality.io</a></p>
+  <p>Mentality Inc. · © 2026</p>
+</footer>
+
+<script>
+const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const observer=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.06});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+let lastScroll=0;const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{const st=window.scrollY;nav.style.transform=st>lastScroll&&st>80?'translateY(-100%)':'translateY(0)';lastScroll=st},{passive:true});
+</script>
+</body>
+</html>
